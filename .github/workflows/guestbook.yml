@@ -1,0 +1,52 @@
+name: Update Guestbook
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: guestbook
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'guestbook') &&
+      github.event.issue.pull_request == null
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add entry to README guestbook
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: python3 .github/scripts/update_guestbook.py
+
+      - name: Commit updated README
+        run: |
+          if git diff --quiet README.md; then
+            echo "No guestbook changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: add guestbook entry"
+          git push
+
+      - name: Thank visitor and close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Thanks for signing my guestbook, @${ISSUE_AUTHOR}! Your message is now live on my profile README."
+          gh issue close "$ISSUE_NUMBER"
