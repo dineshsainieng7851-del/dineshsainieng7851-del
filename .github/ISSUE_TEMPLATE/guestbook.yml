@@ -1,0 +1,18 @@
+name: Sign My Guestbook
+description: Leave a short public note that will appear automatically on my GitHub profile README.
+title: "Guestbook: Hello!"
+labels: ["guestbook"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for stopping by my profile! Leave a short message below (up to 120 characters).
+        It will be added automatically to the **Interactive Guestbook** table on my README.
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+      description: Keep it friendly and concise (no HTML or links needed).
+      placeholder: Great profile! Fellow AI/DS learner here.
+    validations:
+      required: true
