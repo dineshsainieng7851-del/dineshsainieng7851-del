@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Animated Waving Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&height=220&text=Dinesh%20Saini&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=B.Tech%20CSE%20(AI%20%26%20Data%20Science)%20%E2%80%A2%20IIIT%20Kottayam&descSize=20&descAlignY=60&descColor=c0caf5&color=0:1a1b27,50:7aa2f7,100:bb9af7" width="100%" alt="Dinesh Saini Header" />
+<img src="https://capsule-render.vercel.app/api?type=waving&height=220&text=Dinesh%20Saini&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=B.Tech%20CSE%20(AI%20%26amp%3B%20Data%20Science)%20%E2%80%A2%20IIIT%20Kottayam&descSize=20&descAlignY=60&descColor=c0caf5&color=0:1a1b27,50:7aa2f7,100:bb9af7" width="100%" alt="Dinesh Saini Header" />
 
 <!-- Animated Typing Intro -->
 <a href="https://github.com/dineshsainieng7851-del">
